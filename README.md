@@ -1,30 +1,34 @@
-# Redmi 5 Plus (vince) → 7/24 küçük sunucu
+# Redmi 5 Plus (vince) → 7/24 Küçük Sunucu
 
-> **Beta:** tek bir cihazda geliştirildi; sıfırdan kurulum henüz baştan sona denenmedi.
+> **Beta:** Tek bir cihazda geliştirildi. Sıfırdan kurulum henüz baştan sona test edilmedi.
 
-[English](README.en.md)
+**[English README](README_EN.md)**
 
-Eski telefonu postmarketOS/Nura ile ekransız (CLI) bir sunucuya çevirir.
+Eski telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya dönüştürür.
 
-**Özellikler:** şarj sınırı (%40–60), web paneli (pil, sistem, dosyalar, WiFi, Bluetooth, mobil veri, Docker), ntfy bildirimleri, isteğe bağlı ekran klavyesi ve deneysel overclock.
+**Özellikler:** Şarj sınırı (%40–60), Türkçe/İngilizce web paneli (pil, sistem, dosyalar, WiFi, Bluetooth, mobil veri, Docker), ntfy bildirimleri, isteğe bağlı sanal klavye ve deneysel overclock.
 
 ## Riskler (önce okuyun)
-- **Telefondaki her şey silinir.** Bootloader kilidi açık olmalı. Sorumluluk size aittir.
-- Yalnızca **vince** için. Tek bir cihazda geliştirildi; farklı ekran paneli olan cihazlarda dokunmatik çalışmayabilir.
-- Panel root yetkilidir ve şifresiz `http` kullanır. **İnternete açmayın** (tünel, port yönlendirme yok). Dışarıdan erişim için Tailscale kullanın.
-- Şarj sınırı yazılımdır; telefon kapalıyken çalışmaz. Şişmiş pil kullanmayın.
-- Overclock deneyseldir. Kazanç yaklaşık %8'dir.
 
-## 0. Yedek
-MIUI'deyken (root ile) `boot`, `recovery`, `persist`, `modemst1`, `modemst2`, `fsg` bölümlerini bilgisayara alın ve model için MIUI fastboot ROM'unu indirin. Yedekler IMEI içerir, paylaşmayın.
+- **Telefondaki tüm veriler silinir.** Bootloader kilidi açık olmalıdır. İşlemler kendi sorumluluğunuzdadır.
+- Yalnızca **vince** içindir. Farklı ekran panellerinde dokunmatik çalışmayabilir.
+- Panel root yetkilidir ve şifrelenmemiş `http` kullanır. **Doğrudan internete açmayın; port yönlendirmesi yapmayın.** Uzaktan erişim için güvenli yapılandırılmış Tailscale kullanın.
+- Şarj sınırı yazılımsaldır; telefon kapalıyken çalışmaz. Şişmiş pil kullanmayın.
+- Overclock deneyseldir; bildirilen kazanç yaklaşık %5'tir.
 
-## 1. Kernel (şarj yaması) ve sistem — Linux bilgisayarda
-[pmbootstrap](https://docs.nura.eco/pmbootstrap/main/installation.html) kurun. `pmbootstrap init`: kanal `v26.12`, vendor `qcom`, device `msm8953`, arayüz `console`, servis yöneticisi `openrc`.
+## 0. Yedekleme
 
-Yama: [hhaa12321/mi5x-charge-control](https://github.com/hhaa12321/mi5x-charge-control) (`kernel/patches`).
+MIUI'deyken (root ile) `boot`, `recovery`, `persist`, `modemst1`, `modemst2`, `fsg` bölümlerini bilgisayara yedekleyin. Modele uygun MIUI fastboot ROM'unu indirin. Yedekler IMEI içerebilir; paylaşmayın.
+
+## 1. Kernel (şarj yaması) ve sistem: Linux bilgisayarda
+
+`pmbootstrap` kurun ve `pmbootstrap init` çalıştırın. Kanal: `v26.12` (veya sunulan güncel kararlı sürüm); vendor: `qcom`; device: `msm8953`; arayüz: `console`; servis yöneticisi: `openrc`.
+
+Yama: `hhaa12321/mi5x-charge-control` projesindeki `kernel/patches` dizini.
+
 1. `.patch` dosyasını `device/community/linux-postmarketos-qcom-msm8953/` içine kopyalayın.
-2. `APKBUILD`'de dosya adını `source=` listesine ekleyin ve `pkgrel` değerini 1 artırın.
-3. Derleyin:
+2. `APKBUILD` dosyasında yama adını `source=` listesine ekleyin ve `pkgrel` değerini 1 artırın.
+3. Derleyin ve sistemi hazırlayın:
 
 ```sh
 pmbootstrap checksum linux-postmarketos-qcom-msm8953
@@ -32,57 +36,156 @@ pmbootstrap build --force --arch aarch64 linux-postmarketos-qcom-msm8953
 pmbootstrap install --add openssh,nano,docker
 ```
 
-Telefon fastboot'tayken `pmbootstrap flasher flash_lk2nd`, `fastboot reboot`, açılırken **ses kısmayı** basılı tutun, sonra:
+4. Telefon fastboot modundayken (bilgisayarda):
+
+```sh
+pmbootstrap flasher flash_lk2nd
+fastboot reboot
+```
+
+Açılışta ses kısma tuşunu basılı tutun. Ardından:
 
 ```sh
 pmbootstrap flasher flash_rootfs --partition userdata
 fastboot reboot
 ```
 
-## 2. İlk bağlantı (USB kablosu)
+> `flash_lk2nd` komutu sürüme göre değişebilir. Çalışmazsa doğru cihazla uyumlu `lk2nd.img` dosyasını doğruladıktan sonra alternatif olarak `fastboot flash boot lk2nd.img` kullanılabilir. Yanlış imajı flaşlamayın.
+
+### 1b. Hazır kernel ile hızlı yol (derleme yok)
+
+Kernel derlemek istemiyorsanız projenin **Releases** bölümündeki yamalı `.apk` paketini kullanın. Bu yöntem 1. bölümdeki yama ve derlemeyi atlar.
+
+1. `pmbootstrap init` yapın (`v26.12`, `qcom`, `msm8953`, `console`, `openrc`).
+2. Stok kernel ile kurulum imajını hazırlayın:
+
+   ```sh
+   pmbootstrap install --add openssh,nano,docker
+   ```
+
+3. Telefon fastboot modundayken:
+
+   ```sh
+   pmbootstrap flasher flash_lk2nd
+   fastboot reboot
+   ```
+
+   Açılışta ses kısma tuşunu basılı tutun; sonra:
+
+   ```sh
+   pmbootstrap flasher flash_rootfs --partition userdata
+   fastboot reboot
+   ```
+
+4. USB üzerinden bağlanın:
+
+   ```sh
+   ssh KULLANICI@172.16.42.1
+   ```
+
+5. Bilgisayardan indirdiğiniz paketi telefona kopyalayın:
+
+   ```sh
+   scp linux-postmarketos-qcom-msm8953-7.1.3-r5.apk KULLANICI@172.16.42.1:
+   ```
+
+6. Telefonda root kabuğuna geçip paketi kurun:
+
+   ```sh
+   pkexec sh
+   apk add --allow-untrusted /home/KULLANICI/linux-postmarketos-qcom-msm8953-7.1.3-r5.apk
+   reboot
+   ```
+
+7. Açıldıktan sonra **3. Sunucuyu kurun** bölümüne geçin. Betik yamayı algılarsa `.apk` istemez.
+
+> Paket adı örnektir; Releases'teki gerçek dosya adıyla eşleşmelidir. `--allow-untrusted` yalnızca kaynağını doğruladığınız paketlerde kullanılmalıdır.
+
+## 2. İlk bağlantı (USB)
+
 ```sh
 ssh KULLANICI@172.16.42.1
-nmcli --ask device wifi connect "AG_ADI"   # yetki isterse parolanızı girin
+pkexec nmcli --ask device wifi connect "AG_ADI"
 ```
-Kurulumdan sonra kernel sürümünüzde yama yoksa, derlenen `.apk`'yi `scp` ile atıp:
+
+`nmcli` "Insufficient privileges" derse `pkexec` veya `sudo` kullanın.
+
+1. bölümde derlediğiniz kernelin yaması eksikse oluşturduğunuz `.apk` dosyasını `scp` ile aktarın. Telefonda paketin bulunduğu dizinden:
+
 ```sh
 pkexec apk add --allow-untrusted ./linux-postmarketos-qcom-msm8953-*.apk
 pkexec reboot
 ```
 
 ## 3. Sunucuyu kurun
-**Root gerekir.** Betik normal kullanıcıyla çalışmaz. `pkexec sh` yazıp parolanızı girin; satır başı `#` olunca devam edin (`sudo` bazı kurulumlarda parolayı kabul etmeyebilir).
 
-**Hazır kernel:** Releases sayfasındaki yamalı `.apk` dosyasını betikle aynı klasöre atarsanız, yama yoksa betik kurmayı teklif eder. Yeniden başlatıp betiği bir daha çalıştırın. Bu durumda 1. adımdaki derleme gerekmez, `pmbootstrap install` ve flash yine gerekir.
+Betik root gerektirir. Hazır kernel kullandıysanız önce **1b** bölümünü tamamlayın.
 
-Bilgisayarda: `scp vince-sunucu-kur.sh KULLANICI@172.16.42.1:`
+Bilgisayarda:
+
+```sh
+scp vince-sunucu-kur.sh KULLANICI@172.16.42.1:
+```
+
 Telefonda:
+
 ```sh
 pkexec sh
 sh /home/KULLANICI/vince-sunucu-kur.sh
 reboot
 ```
-Betik sorular sorar (`e` = evet, Enter = hayır) ve sonunda panel adresini yazar. Panel parolası en az 4 karakterdir; panel root yetkili olduğu için daha uzunu önerilir.
 
-**Panel açılmıyorsa:** güvenlik duvarı kuralı kurulum anındaki ağa göre yazılır. Ağ ya da router değiştiyse betiği yeniden çalıştırın. Adresi öğrenmek için `ip -4 addr show wlan0`. Güvenlik duvarını komple kapatmayın, `nft flush` kullanmayın (SSH erişiminiz kesilir).
+`pkexec sh` sonrasında parolanızı girin; `#` istemini gördüğünüzde devam edin. Betik sorularında `e` = evet, Enter = hayır. Panel adresi kurulum sonunda gösterilir.
 
-**Bildirimler:** betiğin yazdığı `vince-...` konusuna ntfy uygulamasında abone olun. Her kurulumda rastgele üretilir; paylaşmayın.
+| Soru | Anlamı |
+| --- | --- |
+| Panel için yeni parola | En az 4 karakter; **8+** önerilir |
+| TÜM portlar | Ev ağına tüm portları açma seçeneği |
+| Sanal klavye | Ekran klavyesi kurulumu |
+| overclock | Deneysel hız aşırtma |
 
-## SIM kart ve Bluetooth
-**SIM sonradan takıldıysa:** panel → **Bağlantılar → Mobil veri → SIM'i yeniden tanıt (Re-detect SIM)**. Yaklaşık 1 dakika sürer, sonra **Veriyi aç**.
+> Root yetkili panel için güçlü, benzersiz parola kullanın. Tüm portları açma seçeneğini yalnızca riskleri anlıyorsanız kullanın.
 
-- Varsayılan APN `internet`. Operatörünüz farklıysa panelden değiştirin.
-- **PIN kilidini SIM'i takmadan önce kapatın**, panelde PIN girişi yoktur.
-- Arama ve SMS panelde yoktur. Mobil veri tek operatör ve eSIM adaptörüyle denendi.
-- Bluetooth: tarama, eşleştirme ve bağlanma vardır; gerçek cihazlarla denenmedi. Parola girmek isteyen klavyeler eşleşmeyebilir.
+### Panel ve bildirimler
 
-## Güncelleme
-`apk upgrade` kernele dokunmaz (betik sabitler). Sonrasında overclock kullanıyorsanız `/usr/local/bin/oc-uygula` çalıştırıp yeniden başlatın.
+- Ağ veya router değişince panel açılmıyorsa betiği yeniden çalıştırın. IP adresi için `ip -4 addr show wlan0` kullanın.
+- Güvenlik duvarını tümüyle kapatmayın; `nft flush` kullanmayın (SSH erişimi kesilebilir).
+- ntfy uygulamasında betiğin verdiği rastgele `vince-...` konusuna abone olun. Konuyu gizli tutun.
 
-## Sorun giderme
-- WiFi yoksa USB ile `ssh KULLANICI@172.16.42.1`.
-- SIM sonradan takıldıysa panelde **SIM'i yeniden tanıt**.
-- Yapay zekâdan yardım alırken bu dosyayı verin; çıktılardaki IMEI, ntfy konusu ve token'ları silin.
+### Docker
 
-## Teşekkür
-Şarj yaması: hhaa12321. Sistem: postmarketOS/Nura ve msm8953-mainline.
+`docker ps` boşsa bu tek başına servisin durduğunu göstermez; çalışan container olmayabilir. Servis durumunu kontrol edin. Gerekirse:
+
+```sh
+rc-update add docker default
+rc-service docker start
+```
+
+## 4. SIM kart ve Bluetooth
+
+- SIM sonradan takıldıysa: **Panel → Bağlantılar → Mobil veri → SIM'i yeniden tanıt (Re-detect SIM)**. Yaklaşık 1 dakika bekleyip mobil veriyi açın.
+- Varsayılan APN: `internet`. Operatörünüz farklıysa panelden değiştirin.
+- SIM PIN kilidini önceden kapatın; panelde PIN girişi yoktur.
+- Arama ve SMS panelde desteklenmez. Mobil veri yalnızca bir operatör ve eSIM adaptörüyle test edilmiştir.
+- Bluetooth tarama, eşleştirme ve bağlanma seçenekleri vardır; gerçek cihazlarla henüz test edilmemiştir. PIN isteyen klavyeler eşleşmeyebilir.
+
+## 5. Güncelleme
+
+Betik kerneli sabitler; bu nedenle `apk upgrade` normalde kerneli güncellemez. Overclock kullanıyorsanız güncellemeden sonra:
+
+```sh
+/usr/local/bin/oc-uygula
+reboot
+```
+
+## 6. Sorun giderme
+
+- **WiFi yok:** USB üzerinden `ssh KULLANICI@172.16.42.1`.
+- **SIM sonradan takıldı:** Panelde **SIM'i yeniden tanıt**.
+- **Panel erişilemiyor:** Ağ/router değiştiyse betiği yeniden çalıştırın; `nft flush` kullanmayın.
+- **Yapay zekâ desteği:** Bu README'yi paylaşın; loglardan IMEI, ntfy konusu ve token'ları çıkarın.
+
+## Teşekkürler
+
+- Şarj yaması: `hhaa12321`
+- Sistem: postmarketOS/Nura ve msm8953-mainline

@@ -14,7 +14,7 @@ Eski telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya dönüştürür.
 - Yalnızca **vince** içindir. Farklı ekran panellerinde dokunmatik çalışmayabilir.
 - Panel root yetkilidir ve şifrelenmemiş `http` kullanır. **Doğrudan internete açmayın; port yönlendirmesi yapmayın.** Uzaktan erişim için güvenli yapılandırılmış Tailscale kullanın.
 - Şarj sınırı yazılımsaldır; telefon kapalıyken çalışmaz. Şişmiş pil kullanmayın.
-- Overclock deneyseldir; bildirilen kazanç yaklaşık %5'tir.
+- Overclock deneyseldir; bildirilen kazanç yaklaşık %8'dir.
 
 ## 0. Yedekleme
 

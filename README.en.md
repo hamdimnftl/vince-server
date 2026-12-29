@@ -16,6 +16,19 @@ Turn an old phone into a headless (CLI) server using postmarketOS/Nura.
 - The charge limit is software-based and does not work while the phone is powered off. Never use a swollen battery.
 - Overclocking is experimental; the reported gain is approximately 8%.
 
+<table>
+  <tr>
+    <td><a href="https://github.com/user-attachments/assets/4789b13a-3c0f-4154-b4e3-17fdb8602c97"><img src="https://github.com/user-attachments/assets/4789b13a-3c0f-4154-b4e3-17fdb8602c97" width="200" alt="Panel 1"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/a250e791-122e-4f32-8297-295cabfd700a"><img src="https://github.com/user-attachments/assets/a250e791-122e-4f32-8297-295cabfd700a" width="200" alt="Panel 2"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/e566824b-f767-4f24-864a-5f74ea46f81b"><img src="https://github.com/user-attachments/assets/e566824b-f767-4f24-864a-5f74ea46f81b" width="200" alt="Panel 3"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/665bceb0-a67b-4b5d-8eeb-d7788814276f"><img src="https://github.com/user-attachments/assets/665bceb0-a67b-4b5d-8eeb-d7788814276f" width="200" alt="Panel 4"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/c3a44581-a2d3-46e5-8ff3-8e30ee7365d9"><img src="https://github.com/user-attachments/assets/c3a44581-a2d3-46e5-8ff3-8e30ee7365d9" width="200" alt="Panel 5"></a></td>
+  </tr>
+</table>
+
+
+
+
 ## 0. Backup
 
 While on MIUI (with root), back up `boot`, `recovery`, `persist`, `modemst1`, `modemst2`, and `fsg` to your computer. Download the appropriate MIUI fastboot ROM. Backups may contain your IMEI; never share them.

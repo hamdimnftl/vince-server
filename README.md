@@ -2,7 +2,7 @@
 
 > **Beta:** Tek bir cihazda geliştirildi. Sıfırdan kurulum henüz baştan sona test edilmedi.
 
-**[English README](README_en.md)**
+**[English README](README.en.md)**
 
 Eski telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya dönüştürür.
 

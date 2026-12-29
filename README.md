@@ -185,6 +185,15 @@ rc-update add docker default
 rc-service docker start
 ```
 
+### ⏳ Açılış sonrası bekleme süresi
+
+Kurulum sırasında etkinleştirilen bazı özellikler, telefon açıldıktan yaklaşık **1 dakika sonra** devreye girer:
+
+- **Sanal klavye:** Açılıştan yaklaşık 1 dakika sonra otomatik başlatılır.
+- **Overclock (OC):** Etkinleştirildiyse işlemci hızlandırma ayarları yaklaşık 1 dakika sonra uygulanır.
+
+**Not:** Bu gecikmeler normaldir. Sistem yüküne bağlı olarak işlemler biraz daha uzun sürebilir. Her iki özellik de isteğe bağlıdır.
+
 ## 4. SIM kart ve Bluetooth
 
 - SIM sonradan takıldıysa: **Panel → Bağlantılar → Mobil veri → SIM'i yeniden tanıt (Re-detect SIM)**. Yaklaşık 1 dakika bekleyip mobil veriyi açın.

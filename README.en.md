@@ -4,7 +4,7 @@
 
 **[Türkçe README](README.md)**
 
-Turn an old phone into a headless (CLI) server using postmarketOS/Nura.
+Turns an old phone into a headless (CLI) server with postmarketOS/Nura, then adds what 24/7 use actually needs: a charge-limit service, a web panel, ntfy alerts and a one-shot setup script.
 
 **Features:** Charge limit (40–60%), Turkish/English web panel (battery, system, files, WiFi, Bluetooth, mobile data, Docker), ntfy notifications, optional virtual keyboard and experimental overclocking.
 

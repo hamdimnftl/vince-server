@@ -16,6 +16,16 @@ Eski telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya dönüştürür.
 - Şarj sınırı yazılımsaldır; telefon kapalıyken çalışmaz. Şişmiş pil kullanmayın.
 - Overclock deneyseldir; bildirilen kazanç yaklaşık %8'dir.
 
+<table>
+  <tr>
+    <td><a href="https://github.com/user-attachments/assets/815b2497-d957-4b7a-b718-f8d882a70dd8"><img src="https://github.com/user-attachments/assets/815b2497-d957-4b7a-b718-f8d882a70dd8" width="200" alt="Panel 1"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/ce504cc0-19a9-4c30-ad22-85f7453493f8"><img src="https://github.com/user-attachments/assets/ce504cc0-19a9-4c30-ad22-85f7453493f8" width="200" alt="Panel 2"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/96419330-d881-4ea4-bf9e-d0ab05e1a64d"><img src="https://github.com/user-attachments/assets/96419330-d881-4ea4-bf9e-d0ab05e1a64d" width="200" alt="Panel 3"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/1f1ec0a5-9cbc-437a-8fe6-2ddc076ff61a"><img src="https://github.com/user-attachments/assets/1f1ec0a5-9cbc-437a-8fe6-2ddc076ff61a" width="200" alt="Panel 4"></a></td>
+    <td><a href="https://github.com/user-attachments/assets/efe09eed-da46-4fde-85b3-0803be2c4361"><img src="https://github.com/user-attachments/assets/efe09eed-da46-4fde-85b3-0803be2c4361" width="200" alt="Panel 5"></a></td>
+  </tr>
+</table>
+
 
 ## 0. Yedekleme
 

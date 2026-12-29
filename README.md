@@ -122,7 +122,7 @@ pkexec nmcli --ask device wifi connect "AG_ADI"
 
 `nmcli` "Insufficient privileges" derse `pkexec` veya `sudo` kullanın.
 
-1. bölümde derlediğiniz kernelin yaması eksikse oluşturduğunuz .apk dosyasını scp ile aktarın. Telefonda paketin bulunduğu dizinden
+1. bölümde derlediğiniz kernelin yaması eksikse oluşturduğunuz `.apk` dosyasını `scp` ile aktarın. Telefonda paketin bulunduğu dizinden
 
 ```sh
 pkexec apk add --allow-untrusted ./linux-postmarketos-qcom-msm8953-*.apk

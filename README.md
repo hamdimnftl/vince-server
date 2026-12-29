@@ -139,19 +139,27 @@ reboot
 
 ### 🌐 Web paneline erişim
 
-Kurulum tamamlandığında betik, web panelinin IP adresini ve port numarasını terminalde gösterir.
+Kurulum tamamlandığında betik, panel adresini ve kullanıcı adını terminalde gösterir.
 
-Aynı yerel ağa bağlı bilgisayar veya telefonunuzun tarayıcısında, kurulum sonunda gösterilen adresi açın.
+**Varsayılan panel portu: `8790` (tüm kurulumlarda sabittir).**
 
-Adres biçimi: `http://SUNUCU_IP:PORT`
+Tarayıcınızdan şu adres biçimiyle bağlanabilirsiniz:
+
+`http://SUNUCU_IP:8790`
+
+Örnek: `http://192.168.1.111:8790`
+
+**Giriş bilgileri:**
+- **Kullanıcı adı:** Sunucudaki normal Linux kullanıcı adınız.
+- **Parola:** Kurulum sırasında belirlediğiniz panel parolası.
 
 Sunucunun WiFi IP adresini öğrenmek için:
 
-```sh
-ip -4 addr show wlan0
-```
+`ip -4 addr show wlan0`
 
-**Not:** Panel yalnızca güvenilir yerel ağlarda kullanılmalıdır. Root yetkili olduğu ve HTTP kullandığı için doğrudan internete açmayın.
+**Not:** IP adresi her kullanıcıda farklı olabilir. Bilgisayarınız veya telefonunuz sunucuyla aynı yerel ağda olmalıdır.
+
+⚠️ **Güvenlik:** Panel root yetkileriyle çalışır ve şifrelenmemiş HTTP kullanır. Port yönlendirmesi yapmayın veya paneli doğrudan internete açmayın.
 
 | Soru | Anlamı |
 | --- | --- |

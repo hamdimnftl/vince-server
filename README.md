@@ -16,8 +16,6 @@ Eski telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya dönüştürür.
 - Şarj sınırı yazılımsaldır; telefon kapalıyken çalışmaz. Şişmiş pil kullanmayın.
 - Overclock deneyseldir; bildirilen kazanç yaklaşık %8'dir.
 
-<img width="350" height="986" alt="foto1" src="https://github.com/user-attachments/assets/54035e67-797d-476e-a185-418609f83bf7" />
-
 
 ## 0. Yedekleme
 

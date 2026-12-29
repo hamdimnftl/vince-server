@@ -13,7 +13,7 @@ Eski telefonu postmarketOS/Nura ile ekransız (CLI) bir sunucuya çevirir.
 - Yalnızca **vince** için. Tek bir cihazda geliştirildi; farklı ekran paneli olan cihazlarda dokunmatik çalışmayabilir.
 - Panel root yetkilidir ve şifresiz `http` kullanır. **İnternete açmayın** (tünel, port yönlendirme yok). Dışarıdan erişim için Tailscale kullanın.
 - Şarj sınırı yazılımdır; telefon kapalıyken çalışmaz. Şişmiş pil kullanmayın.
-- Overclock deneyseldir. Kazanç yaklaşık %5'tir.
+- Overclock deneyseldir. Kazanç yaklaşık %8'tir.
 
 ## 0. Yedek
 MIUI'deyken (root ile) `boot`, `recovery`, `persist`, `modemst1`, `modemst2`, `fsg` bölümlerini bilgisayara alın ve model için MIUI fastboot ROM'unu indirin. Yedekler IMEI içerir, paylaşmayın.

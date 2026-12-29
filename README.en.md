@@ -13,7 +13,7 @@ Turns an old phone into a headless (CLI) server running postmarketOS/Nura.
 - **vince only.** Developed on a single device; touch may not work with other display panels.
 - The panel has root rights and uses plain `http`. **Never expose it to the internet** (no tunnel, no port forwarding). Use Tailscale for remote access.
 - The charge limit is software; it does not work while the phone is off. Do not use a swollen battery.
-- Overclocking is experimental. The gain is about 5%.
+- Overclocking is experimental. The gain is about 8%.
 
 ## 0. Back up
 While still on MIUI (rooted), copy the `boot`, `recovery`, `persist`, `modemst1`, `modemst2` and `fsg` partitions to your computer, and download the MIUI fastboot ROM for your model. The backups contain your IMEI; do not share them.

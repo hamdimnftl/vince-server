@@ -182,7 +182,7 @@ reboot
 
 - **WiFi yok:** USB üzerinden `ssh KULLANICI@172.16.42.1`.
   
-- ### USB üzerinden SSH bağlantısı bekliyorsa
+  ### USB üzerinden SSH bağlantısı bekliyorsa
 
 WiFi bağlantısı kesildiğinde USB üzerinden SSH bağlantısı bazen bekleyebilir. Bunun nedeni USB ağ arayüzünün değişmesi, IP adresinin atanmaması veya ağ yönlendirmesi olabilir.
 

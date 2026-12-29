@@ -185,6 +185,15 @@ rc-update add docker default
 rc-service docker start
 ```
 
+### ⏳ Startup delay for optional features
+
+Some optional features enabled during installation become active approximately **1 minute after the phone boots**:
+
+- **Virtual keyboard:** Starts automatically approximately 1 minute after boot.
+- **Overclocking (OC):** If enabled, CPU performance settings are applied approximately 1 minute after boot.
+
+**Note:** These delays are normal. Depending on system load, initialization may take slightly longer. Both features are optional.
+
 ## 4. SIM and Bluetooth
 
 - If the SIM was inserted later: **Panel → Connections → Mobile data → Re-detect SIM**. Wait about one minute, then enable mobile data.

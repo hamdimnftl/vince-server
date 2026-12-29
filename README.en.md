@@ -137,6 +137,30 @@ reboot
 
 Enter your password after `pkexec sh`; proceed once you see the `#` prompt. Installer prompts are in Turkish: `e` means yes; Enter means no. The panel address is printed at the end.
 
+### 🌐 Accessing the web panel
+
+After installation, the script displays the panel address and username in the terminal.
+
+**Default panel port: `8790` (fixed for all installations).**
+
+Open your browser and enter:
+
+`http://SERVER_IP:8790`
+
+Example: `http://192.168.1.111:8790`
+
+**Login credentials:**
+- **Username:** Your regular Linux username on the server.
+- **Password:** The panel password you configured during installation.
+
+To find the server's WiFi IP address:
+
+`ip -4 addr show wlan0`
+
+**Note:** The IP address varies depending on your network. Your computer or phone must be connected to the same local network as the server.
+
+⚠️ **Security:** The panel runs with root privileges and uses unencrypted HTTP. Never expose it directly to the internet or configure port forwarding.
+
 | Prompt | Meaning |
 | --- | --- |
 | Panel için yeni parola | New panel password: minimum 4 characters, **8+** recommended |

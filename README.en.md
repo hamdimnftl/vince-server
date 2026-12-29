@@ -2,7 +2,7 @@
 
 > **Beta:** Developed on a single device. A clean installation has not yet been tested end to end.
 
-**[Türkçe README](README_TR.md)**
+**[Türkçe README](README.md)**
 
 Turn an old phone into a headless (CLI) server using postmarketOS/Nura.
 

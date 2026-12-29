@@ -4,7 +4,7 @@
 
 **[English README](README.en.md)**
 
-Eski telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya dönüştürür.
+Eski bir telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya çevirir; üstüne 7/24 kullanım için şarj sınırı servisi, web paneli, ntfy alarmları ve tek betikle otomatik kurulum ekler.
 
 **Özellikler:** Şarj sınırı (%40–60), Türkçe/İngilizce web paneli (pil, sistem, dosyalar, WiFi, Bluetooth, mobil veri, Docker), ntfy bildirimleri, isteğe bağlı sanal klavye ve deneysel overclock.
 

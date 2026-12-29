@@ -9,7 +9,7 @@ Turns an old phone into a headless (CLI) server with postmarketOS/Nura, then add
 **Features:** Charge limit (40–60%), Turkish/English web panel (battery, system, files, WiFi, Bluetooth, mobile data, Docker), ntfy notifications, optional virtual keyboard and experimental overclocking.
 
 ## Risks (read first)
-
+- Turns an old phone into a **headless (CLI)** server with postmarketOS/Nura. Not meant for desktop/GUI installs.
 - **All data on the phone will be erased.** The bootloader must be unlocked. Proceed at your own risk.
 - **vince only.** Touch input may not work with different display panels.
 - The panel has root privileges and uses unencrypted `http`. **Never expose it directly to the internet or forward its ports.** For remote access, use a securely configured Tailscale connection.

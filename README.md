@@ -193,6 +193,7 @@ Sunucunun WiFi IP adresini öğrenmek için:
 `docker ps` boşsa bu tek başına servisin durduğunu göstermez; çalışan container olmayabilir. Servis durumunu kontrol edin. Gerekirse:
 
 ```sh
+pkexec sh
 rc-update add docker default
 rc-service docker start
 ```
@@ -219,6 +220,7 @@ Kurulum sırasında etkinleştirilen bazı özellikler, telefon açıldıktan ya
 Betik kerneli sabitler; bu nedenle `apk upgrade` normalde kerneli güncellemez. Overclock kullanıyorsanız güncellemeden sonra:
 
 ```sh
+pkexec sh
 /usr/local/bin/oc-uygula
 reboot
 ```

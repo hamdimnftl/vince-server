@@ -182,22 +182,40 @@ reboot
 
 - **WiFi yok:** USB üzerinden `ssh KULLANICI@172.16.42.1`.
   
-## 6.1. USB üzerinden SSH bağlantısı bekliyorsa
+- ### USB üzerinden SSH bağlantısı bekliyorsa
 
 WiFi bağlantısı kesildiğinde USB üzerinden SSH bağlantısı bazen bekleyebilir. Bunun nedeni USB ağ arayüzünün değişmesi, IP adresinin atanmaması veya ağ yönlendirmesi olabilir.
-1. Önce USB bağlantısını kontrol edin (Linux bilgisayarda):
+
+**1. Önce USB bağlantısını kontrol edin (Linux bilgisayarda):**
+
+```sh
 ip -br addr
 ip route get 172.16.42.1
 ping -c 3 -W 2 172.16.42.1
-USB ağ arayüzü usb0, enx... veya farklı bir isimle görünebilir.
-2. SSH bağlantısını zaman aşımıyla deneyin:
+```
+
+USB ağ arayüzü `usb0`, `enx...` veya farklı bir isimle görünebilir.
+
+**2. SSH bağlantısını zaman aşımıyla deneyin:**
+
+```sh
 ssh -o ConnectTimeout=5 -o ConnectionAttempts=1 KULLANICI@172.16.42.1
+```
+
 Bu komut bağlantı kurulamazsa uzun süre beklemek yerine yaklaşık 5 saniyelik bağlantı zaman aşımı uygular.
-3. Hangi aşamada takıldığını öğrenin:
+
+**3. Hangi aşamada takıldığını öğrenin:**
+
+```sh
 ssh -vvv -o ConnectTimeout=5 KULLANICI@172.16.42.1
+```
 
-Not: USB ağ arayüzü değiştiğinde eski arayüz adına bağlı yapılandırmalar çalışmayabilir. Sorunu doğrulamadan IP adreslerini veya varsayılan ağ geçidini değiştirmeyin.
+- `Connection timed out`: IP bağlantısı veya yönlendirme sorunu olabilir.
+- `Connection refused`: SSH servisi çalışmıyor olabilir.
+- `Permission denied`: Kullanıcı adı veya kimlik doğrulama sorunu olabilir.
+- `No route to host`: USB ağ bağlantısı veya yönlendirme sorunu olabilir.
 
+**Not:** USB ağ arayüzü değiştiğinde eski arayüz adına bağlı yapılandırmalar çalışmayabilir. Sorunu doğrulamadan IP adreslerini veya varsayılan ağ geçidini değiştirmeyin.
 - **SIM sonradan takıldı:** Panelde **SIM'i yeniden tanıt**.
 - **Panel erişilemiyor:** Ağ/router değiştiyse betiği yeniden çalıştırın; `nft flush` kullanmayın.
 - **Yapay zekâ desteği:** Bu README'yi paylaşın; loglardan IMEI, ntfy konusu ve token'ları çıkarın.

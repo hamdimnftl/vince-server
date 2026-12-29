@@ -13,13 +13,13 @@ Eski telefonu postmarketOS/Nura ile ekransız (CLI) bir sunucuya çevirir.
 - Yalnızca **vince** için. Tek bir cihazda geliştirildi; farklı ekran paneli olan cihazlarda dokunmatik çalışmayabilir.
 - Panel root yetkilidir ve şifresiz `http` kullanır. **İnternete açmayın** (tünel, port yönlendirme yok). Dışarıdan erişim için Tailscale kullanın.
 - Şarj sınırı yazılımdır; telefon kapalıyken çalışmaz. Şişmiş pil kullanmayın.
-- Overclock deneyseldir. Kazanç yaklaşık %8'tir.
+- Overclock deneyseldir. Kazanç yaklaşık %8'dir.
 
 ## 0. Yedek
 MIUI'deyken (root ile) `boot`, `recovery`, `persist`, `modemst1`, `modemst2`, `fsg` bölümlerini bilgisayara alın ve model için MIUI fastboot ROM'unu indirin. Yedekler IMEI içerir, paylaşmayın.
 
 ## 1. Kernel (şarj yaması) ve sistem — Linux bilgisayarda
-[pmbootstrap](https://docs.nura.eco/pmbootstrap/main/installation.html) kurun. `pmbootstrap init`: kanal `v26.12` (ya da o tarihteki güncel kararlı sürüm), vendor `qcom`, device `msm8953`, arayüz `console`, servis yöneticisi `openrc`.
+[pmbootstrap](https://docs.nura.eco/pmbootstrap/main/installation.html) kurun. `pmbootstrap init`: kanal `v26.12`, vendor `qcom`, device `msm8953`, arayüz `console`, servis yöneticisi `openrc`.
 
 Yama: [hhaa12321/mi5x-charge-control](https://github.com/hhaa12321/mi5x-charge-control) (`kernel/patches`).
 1. `.patch` dosyasını `device/community/linux-postmarketos-qcom-msm8953/` içine kopyalayın.

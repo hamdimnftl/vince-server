@@ -137,6 +137,22 @@ reboot
 
 `pkexec sh` sonrasında parolanızı girin; `#` istemini gördüğünüzde devam edin. Betik sorularında `e` = evet, Enter = hayır. Panel adresi kurulum sonunda gösterilir.
 
+### 🌐 Web paneline erişim
+
+Kurulum tamamlandığında betik, web panelinin IP adresini ve port numarasını terminalde gösterir.
+
+Aynı yerel ağa bağlı bilgisayar veya telefonunuzun tarayıcısında, kurulum sonunda gösterilen adresi açın.
+
+Adres biçimi: `http://SUNUCU_IP:PORT`
+
+Sunucunun WiFi IP adresini öğrenmek için:
+
+```sh
+ip -4 addr show wlan0
+```
+
+**Not:** Panel yalnızca güvenilir yerel ağlarda kullanılmalıdır. Root yetkili olduğu ve HTTP kullandığı için doğrudan internete açmayın.
+
 | Soru | Anlamı |
 | --- | --- |
 | Panel için yeni parola | En az 4 karakter; **8+** önerilir |

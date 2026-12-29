@@ -10,6 +10,7 @@ Eski bir telefonu postmarketOS/Nura ile ekransız (CLI) sunucuya çevirir; üst�
 
 ## Riskler (önce okuyun)
 
+- **Yalnızca ekransız (headless / CLI) kurulumlar içindir.** Masaüstü/GUI kurulu bir postmarketOS'ta bu betiğe gerek yoktur; panel, sanal klavye ve ekran kontrolü çakışabilir veya anlamsız olur.
 - **Telefondaki tüm veriler silinir.** Bootloader kilidi açık olmalıdır. İşlemler kendi sorumluluğunuzdadır.
 - Yalnızca **vince** içindir. Farklı ekran panellerinde dokunmatik çalışmayabilir.
 - Panel root yetkilidir ve şifrelenmemiş `http` kullanır. **Doğrudan internete açmayın; port yönlendirmesi yapmayın.** Uzaktan erişim için güvenli yapılandırılmış Tailscale kullanın.

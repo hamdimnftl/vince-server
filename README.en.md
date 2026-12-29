@@ -194,6 +194,7 @@ To find the server's WiFi IP address:
 An empty `docker ps` output does not necessarily mean Docker is stopped; there may simply be no running containers. Check the service status. If needed:
 
 ```sh
+pkexec sh
 rc-update add docker default
 rc-service docker start
 ```
@@ -220,6 +221,7 @@ Some optional features enabled during installation become active approximately *
 The installer pins the kernel, so `apk upgrade` normally leaves it unchanged. If overclocking is enabled, after upgrading run:
 
 ```sh
+pkexec sh
 /usr/local/bin/oc-uygula
 reboot
 ```
